@@ -1,0 +1,7 @@
+{
+  "name": "PIA VPN",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "ubuntu"
+}

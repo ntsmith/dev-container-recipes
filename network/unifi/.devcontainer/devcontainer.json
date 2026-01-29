@@ -1,0 +1,24 @@
+{
+  "name": "UniFi Network Application",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker",
+        "mongodb.mongodb-vscode",
+        "humao.rest-client",
+        "anthropic.claude-code"
+      ]
+    }
+  },
+  "portsAttributes": {
+    "8080": {
+      "onAutoForward": "silent"
+    },
+    "8443": {
+      "onAutoForward": "silent"
+    }
+  }
+}

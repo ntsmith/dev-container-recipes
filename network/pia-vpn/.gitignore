@@ -1,0 +1,6 @@
+# Exclude credentials
+.env
+
+# Exclude any downloaded configs with embedded credentials
+*.ovpn.local
+credentials/
