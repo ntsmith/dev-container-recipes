@@ -1,0 +1,11 @@
+{
+  "name": "Ubuntu With Claude Context",
+  "remoteUser":"ubuntu",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Anthropic.claude-code"
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Ubuntu With Claude CLI",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "ubuntu"
+}

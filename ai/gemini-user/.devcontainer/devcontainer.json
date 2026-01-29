@@ -1,0 +1,21 @@
+{
+  "name": "Ubuntu Gemini: Remember user configs",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "ubuntu",
+  "mounts": [
+    "source=.gemini-user,target=/home/ubuntu/.gemini,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Google.geminicodeassist"
+      ],
+      "settings": {
+        // This prevents the extension from trying to find a project before you log in
+        "geminicodeassist.project": "" 
+      }
+    }
+  }
+}

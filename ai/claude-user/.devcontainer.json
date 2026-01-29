@@ -1,0 +1,15 @@
+{
+  "name": "Claude: Remember Conversation History",
+  "image": "ubuntu:24.04",
+  "remoteUser":"ubuntu",
+  "mounts": [
+    "source=.claude-user,target=/home/ubuntu/.claude,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Anthropic.claude-code"
+      ]
+    }
+  }
+}

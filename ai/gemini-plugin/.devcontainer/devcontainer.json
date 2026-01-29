@@ -1,0 +1,18 @@
+{
+  "name": "Ubuntu Gemini Dev",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "ubuntu",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Google.geminicodeassist"
+      ],
+      "settings": {
+        // This prevents the extension from trying to find a project before you log in
+        "geminicodeassist.project": "" 
+      }
+    }
+  }
+}

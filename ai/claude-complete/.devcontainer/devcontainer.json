@@ -1,0 +1,17 @@
+{
+  "name": "Ubuntu With Claude CLI, Plugin, Context, User Config",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "ubuntu",
+  "mounts": [
+    "source=.claude-user,target=/home/ubuntu/.claude,type=bind"
+  ],
+   "customizations": {
+    "vscode": {
+      "extensions": [
+        "Anthropic.claude-code"
+      ]
+    }
+  }
+}

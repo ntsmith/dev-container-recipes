@@ -1,0 +1,20 @@
+{
+  "name": "Ubuntu with Gemini CLI, Plugin, Context, and User Config",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "ubuntu",
+  "mounts": [
+    "source=.gemini-user,target=/home/ubuntu/.gemini,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Google.geminicodeassist"
+      ],
+      "settings": {
+        "geminicodeassist.project": "" 
+      }
+    }
+  }
+}

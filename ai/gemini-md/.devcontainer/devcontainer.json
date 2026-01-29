@@ -1,0 +1,17 @@
+{
+  "name": "Ubuntu with Gemini context",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "remoteUser": "ubuntu",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Google.geminicodeassist"
+      ],
+      "settings": {
+        "geminicodeassist.project": "" 
+      }
+    }
+  }
+}
