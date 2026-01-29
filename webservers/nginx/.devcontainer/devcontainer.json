@@ -1,0 +1,12 @@
+{
+    "name": "Nginx",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace",
+    "workspaceFolder": "/workspace",
+    "forwardPorts": [8080],
+    "customizations": {
+        "vscode": {
+            "extensions": []
+        }
+    }
+}

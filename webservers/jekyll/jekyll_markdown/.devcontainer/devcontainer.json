@@ -1,0 +1,11 @@
+{
+  "name": "Markdown Notes with Jekyll",
+  "build":{
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [4000],
+  "postCreateCommand": "bundle config set --local path '.bundle' && bundle install", // user install
+  "postStartCommand": "bundle exec jekyll serve --livereload --host 0.0.0.0",
+  "runArgs": ["--init"],
+  "remoteUser": "ubuntu"
+}

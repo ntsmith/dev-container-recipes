@@ -1,0 +1,18 @@
+services:
+  workspace:
+    build: .
+    volumes:
+      - ..:/workspace:cached
+    command: /bin/sh -c "while sleep 1000; do :; done"
+    depends_on:
+      - apache
+
+  apache:
+    image: httpd:latest
+    ports:
+      - "8080:80"
+    volumes:
+      - ../html:/usr/local/apache2/htdocs:cached
+
+volumes:
+  apache-data:
