@@ -1,0 +1,90 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:6
+    container_name: stoat_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - stoat_network
+
+  minio:
+    image: minio/minio
+    container_name: stoat_minio
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: stoat
+      MINIO_ROOT_PASSWORD: stoatpassword
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    networks:
+      - stoat_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: stoat_redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks:
+      - stoat_network
+
+  stoat-server:
+    image: revoltchat/delta:latest
+    container_name: stoat_server
+    restart: unless-stopped
+    environment:
+      REVOLT_APP_URL: "http://localhost:3000"
+      REVOLT_API_URL: "http://localhost:8080/api"
+      REVOLT_MINIO_URL: "http://minio:9000"
+      REVOLT_MONGO_URL: "mongodb://mongo:27017/revolt"
+      REVOLT_REDIS_URL: "redis://redis:6379"
+      # These can be empty for local dev, but are required
+      REVOLT_VAPID_PRIVATE_KEY: ""
+      REVOLT_VAPID_PUBLIC_KEY: ""
+    depends_on:
+      - mongo
+      - minio
+      - redis
+    networks:
+      - stoat_network
+    ports:
+      - "8080:3000" # Expose delta's port
+
+  stoat-web-client:
+    image: revoltchat/revite:latest
+    container_name: stoat_web_client
+    restart: unless-stopped
+    environment:
+      VITE_APP_URL: "http://localhost:3000"
+      VITE_API_URL: "http://localhost:8080/api"
+    ports:
+      - "3000:3000"
+    networks:
+      - stoat_network
+
+  # development container
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    volumes:
+      - ../..:/workspaces:cached
+    # Overrides default command so things don't shut down after the process ends.
+    command: sleep infinity
+    networks:
+      - stoat_network
+
+volumes:
+  mongo_data:
+  minio_data:
+  redis_data:
+
+networks:
+  stoat_network:

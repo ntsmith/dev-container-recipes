@@ -1,0 +1,16 @@
+{
+  "name": "Stoat (Revolt)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/dev-container-recipes/messaging/stoat",
+  "forwardPorts": [3000, 9001],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+  "postCreateCommand": "npm install"
+}

@@ -1,0 +1,15 @@
+{
+    "name": "Kafka",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace",
+    "workspaceFolder": "/workspace",
+    "forwardPorts": [9092, 9093],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "redhat.vscode-yaml",
+                "humao.rest-client"
+            ]
+        }
+    }
+}
