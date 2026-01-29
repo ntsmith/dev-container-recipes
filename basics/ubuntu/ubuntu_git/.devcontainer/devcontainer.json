@@ -1,0 +1,7 @@
+{
+    "name": "Ubuntu with git",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "remoteUser": "ubuntu"
+}
