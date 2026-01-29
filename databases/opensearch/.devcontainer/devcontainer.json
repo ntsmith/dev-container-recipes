@@ -1,0 +1,14 @@
+{
+    "name": "OpenSearch",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace",
+    "workspaceFolder": "/workspace",
+    "forwardPorts": [9200, 9600],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "humao.rest-client"
+            ]
+        }
+    }
+}

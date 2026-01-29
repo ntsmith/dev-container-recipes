@@ -1,0 +1,11 @@
+{
+    "name": "DuckDB",
+    "dockerFile": "Dockerfile",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "mechatroner.rainbow-csv"
+            ]
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "name": "Elastic Stack (ELK)",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace",
+    "workspaceFolder": "/workspace",
+    "forwardPorts": [9200, 5601, 5044],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "humao.rest-client"
+            ]
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "name": "Redis",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace",
+    "workspaceFolder": "/workspace",
+    "forwardPorts": [6379],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "cweijan.vscode-redis-client"
+            ]
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "name": "Elasticsearch",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "workspace",
+    "workspaceFolder": "/workspace",
+    "forwardPorts": [9200, 9300],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "humao.rest-client"
+            ]
+        }
+    }
+}
