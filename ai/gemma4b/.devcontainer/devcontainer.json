@@ -1,0 +1,35 @@
+{
+    "name": "Gemma 3 Intel Arc Dev",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "runArgs": [
+        "--device=/dev/dri:/dev/dri",
+        "--network=host"
+    ],
+    "containerEnv": {
+        "ONEAPI_DEVICE_SELECTOR": "level_zero:0",
+        "OLLAMA_INTEL_GPU": "1",
+        "ZES_ENABLE_SYSMAN": "1",
+        "SYCL_CACHE_PERSISTENT": "1"
+    },
+    "containerUser": "ubuntu",
+    "forwardPorts": [8501],
+    "portsAttributes": {
+        "8501": {
+            "label": "Streamlit App",
+            "onAutoForward": "openBrowser"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter",
+                "Google.geminicodeassist"
+            ]
+        }
+    },
+    "remoteUser": "ubuntu",
+    "postStartCommand": "nohup ollama serve > /tmp/ollama.log 2>&1 & sleep 2 && nohup streamlit run app.py --server.port 8501 --server.address 0.0.0.0 > /tmp/streamlit.log 2>&1 &"
+}

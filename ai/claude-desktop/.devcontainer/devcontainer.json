@@ -1,0 +1,16 @@
+{
+  "name": "Claude Desktop Sandbox",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "webPort": "6080"
+    }
+  },
+  "forwardPorts": [6080],
+  "mounts": [
+    "source=claude-desktop-config-${devcontainerId},target=/home/ubuntu/.config/Claude,type=volume"
+  ],
+  "remoteUser": "ubuntu"
+}
